@@ -1,0 +1,216 @@
+/* Core Variables - Matching the screenshot style */
+:root {
+    --primary-blue-ref: #2563eb;
+    /* Primary action color */
+    --bg-table-header: #fafafa;
+    --bg-white: #ffffff;
+    --text-primary-ref: #1a1a1a;
+    --text-muted-ref: #707070;
+    --border-muted-ref: #eaeaea;
+}
+
+/* 1. Main Card Styling */
+.amortization-card {
+    background: var(--bg-white);
+    border-radius: 8px;
+    /* Slightly tighter corners like the ref */
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    padding: 1rem;
+    /* More compact overall padding */
+    margin: 1rem auto;
+    border: 1px solid var(--border-muted-ref);
+    font-family: 'Inter', sans-serif;
+    /* Use a clean modern font */
+}
+
+/* 2. Compact Header Section */
+.table-header-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 1rem;
+}
+
+.table-titles {
+    display: flex;
+    flex-direction: column;
+}
+
+.table-title {
+    font-size: 1.15rem;
+    /* Slightly smaller and more refined */
+    font-weight: 700;
+    color: var(--text-primary-ref);
+    margin: 0;
+}
+
+.table-subtitle {
+    font-size: 0.8rem;
+    color: var(--text-muted-ref);
+    margin: 2px 0 0;
+}
+
+/* Updated Badge - clean and precise */
+.table-badge-ref {
+    background: #f0f7ff;
+    color: var(--primary-blue-ref);
+    padding: 4px 10px;
+    border-radius: 99px;
+    font-size: 0.7rem;
+    font-weight: 600;
+    border: 1px solid #dbeafe;
+}
+
+/* 3. The Refined Table Wrapper */
+.table-wrapper-ref {
+    max-height: 480px;
+    overflow: auto;
+    position: relative;
+}
+
+/* 4. Dense Table Styling */
+.amortization-table-ref {
+    width: 100%;
+    border-collapse: collapse;
+    /* Ensure no spacing between cells for borders */
+    text-align: left;
+    font-size: 0.825rem;
+    /* Significantly smaller text overall */
+    border-top: 1px solid var(--border-muted-ref);
+}
+
+.amortization-table-ref thead th {
+    position: sticky;
+    top: 0;
+    background-color: var(--bg-table-header);
+    color: var(--text-primary-ref);
+    font-weight: 700;
+    /* Bolder headers */
+    padding: 8px 10px;
+    /* Highly compact padding */
+    text-transform: uppercase;
+    font-size: 0.725rem;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid var(--border-muted-ref);
+    z-index: 10;
+}
+
+/* Dense table row styling */
+.amortization-table-ref tbody tr {
+    border-bottom: 1px solid var(--border-muted-ref);
+    transition: background-color 0.15s ease;
+}
+
+.amortization-table-ref tbody tr:hover {
+    background-color: #f9f9f9;
+}
+
+/* 5. Column Specifics & Cell Styling */
+.amortization-table-ref td {
+    padding: 8px 10px;
+    /* Dense padding matching the reference */
+    color: var(--text-primary-ref);
+}
+
+.monetary-cell {
+    color: var(--text-primary-ref);
+    /* Standard dark text, no colors */
+}
+
+/* The first column often has a distinct style or font weight */
+.month-cell {
+    color: var(--text-primary-ref);
+    font-weight: 600;
+}
+
+/* Specific styling for the key EMI column, as per image (no blue text) */
+.emi-cell-ref {
+    font-weight: 600;
+}
+
+/* Helper class */
+.font-weight-bold {
+    font-weight: 700;
+}
+
+/* 6. Refined Pagination Footer */
+.pagination-footer-ref {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    padding: 10px;
+    background: var(--bg-white);
+    border-top: 1px solid var(--border-muted-ref);
+    position: sticky;
+    bottom: 0;
+    z-index: 5;
+}
+
+/* Updated, cleaner buttons */
+.btn-primary-ref,
+.btn-secondary-ref {
+    padding: 7px 18px;
+    /* Slightly thinner and less bulky buttons */
+    border-radius: 6px;
+    /* Matching the ref image's style */
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.btn-primary-ref {
+    background: var(--primary-blue-ref);
+    color: white;
+    border: none;
+    box-shadow: 0 1px 2px rgba(37, 99, 235, 0.2);
+}
+
+.btn-primary-ref:hover:not(:disabled) {
+    background: #1d4ed8;
+    box-shadow: 0 2px 4px rgba(37, 99, 235, 0.3);
+}
+
+.btn-secondary-ref {
+    background: white;
+    color: #555555;
+    border: 1px solid #dcdcdc;
+}
+
+.btn-secondary-ref:hover:not(:disabled) {
+    background: #f7f7f7;
+    border-color: #c9c9c9;
+}
+
+/* Standard disabled style */
+button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* Simple, thin scrollbar */
+.table-wrapper-ref::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+}
+
+.table-wrapper-ref::-webkit-scrollbar-thumb {
+    background: #dddddd;
+    border-radius: 10px;
+}
+
+/* 7. Basic Mobile Adjustments */
+@media (max-width: 640px) {
+    .table-container {
+        padding: 0.5rem;
+        margin: 0.5rem;
+    }
+
+    .amortization-table-ref td,
+    .amortization-table-ref th {
+        padding: 6px 6px;
+        font-size: 0.7rem;
+        white-space: nowrap;
+        /* Prevent wrapping for dense look */
+    }
+}

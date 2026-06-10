@@ -1,0 +1,178 @@
+.rca-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-top: 16px;
+}
+
+/* CARD */
+/* .card {
+  background: #fff;
+  border-radius: 14px;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.05);
+} */
+
+.card-header {
+  padding: 14px 18px;
+  font-weight: 600;
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #eee;
+}
+
+.card-body {
+  padding: 16px 18px;
+}
+
+/* PROGRESS */
+.prog-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.prog-bar-bg {
+  flex: 1;
+  height: 6px;
+  background: #e5e7eb;
+  border-radius: 4px;
+}
+
+.prog-fill {
+  height: 6px;
+  background: #2563eb;
+  border-radius: 4px;
+}
+
+/* ALERT */
+.alert-box.red {
+  background: #fee2e2;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.alert-box.green {
+  background: #edfee2;
+  padding: 10px;
+  border-radius: 8px;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+/* GROUP */
+.chk-group-hdr {
+  font-size: 11px;
+  font-weight: 700;
+  margin: 12px 0 6px;
+  text-transform: uppercase;
+  color: #6b7280;
+}
+
+/* ITEM */
+.chk-item {
+  display: flex;
+  gap: 10px;
+  padding: 8px 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.chk-label {
+  font-size: 13px;
+}
+
+.chk-req {
+  color: red;
+  font-size: 10px;
+  margin-left: 6px;
+}
+
+/* BADGES */
+.badge-red {
+  background: #fee2e2;
+  color: #b91c1c;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+}
+
+.badge-green {
+  background: #dcfce7;
+  color: #166534;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+}
+
+/* TABLE */
+.audit-table {
+  width: 100%;
+  font-size: 12px;
+}
+
+.audit-table th,
+.audit-table td {
+  padding: 8px;
+}
+
+/* TAGS */
+.tag-blue {
+  background: #dbeafe;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.tag-purple {
+  background: #ede9fe;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+.tag-green {
+  background: #dcfce7;
+  padding: 3px 8px;
+  border-radius: 6px;
+}
+
+/* OPTIONS */
+.option {
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  font-size: 13px;
+}
+
+.option small {
+  display: block;
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+.option.green {
+  background: #dcfce7;
+}
+
+.option.amber {
+  background: #fef3c7;
+}
+
+.option.gray {
+  background: #f3f4f6;
+}
+
+.info-text {
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+.chk-item.disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.chk-item.disabled input {
+  cursor: not-allowed;
+}

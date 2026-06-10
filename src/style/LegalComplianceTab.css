@@ -1,0 +1,88 @@
+.legal-wrapper {
+    background: #fff;
+    border-radius: 12px;
+    padding: 20px;
+  }
+  
+  .legal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .badge {
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+  }
+  
+  .progress-box {
+    margin: 15px 0;
+  }
+  
+  .progress-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+  }
+  
+  .progress-bar {
+    height: 6px;
+    background: #e5e7eb;
+    border-radius: 10px;
+    margin-top: 5px;
+  }
+  
+  .progress-fill {
+    height: 100%;
+    background: #2563eb;
+    border-radius: 10px;
+  }
+  
+  .warning-box {
+    background: #fee2e2;
+    color: #b91c1c;
+    padding: 10px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-size: 13px;
+  }
+  
+  .category {
+    margin-top: 20px;
+  }
+  
+  .category-title {
+    font-weight: 600;
+    font-size: 13px;
+    color: #64748b;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+  
+  .check-item {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 10px;
+    font-size: 14px;
+  }
+  
+  .required {
+    color: red;
+    margin-left: 5px;
+    font-size: 12px;
+  }
+
+  .rca-right {
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .tag-red {
+    background: #fee2e2;
+    padding: 3px 8px;
+    border-radius: 6px;
+    color: #b91c1c;
+  }

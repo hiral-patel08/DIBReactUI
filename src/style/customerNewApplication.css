@@ -1,0 +1,543 @@
+/* ============================================
+   RESET & BASE
+   ============================================ */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+/* body {
+    font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", Roboto, sans-serif;
+    background-color: #f1f5f9;
+    color: #0f172a;
+    -webkit-font-smoothing: antialiased;
+} */
+
+/* ============================================
+      ICON
+      ============================================ */
+.customer-icon {
+    width: 1.1rem;
+    height: 1.1rem;
+    flex-shrink: 0;
+}
+
+.customer-icon--md {
+    width: 1.4rem;
+    height: 1.4rem;
+    flex-shrink: 0;
+}
+
+.customer-icon--xs {
+    width: 0.9rem;
+    height: 0.9rem;
+    flex-shrink: 0;
+}
+
+/* ============================================
+      PILL
+      ============================================ */
+.customer-pill {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid transparent;
+    border-radius: 9999px;
+    padding: 0.2rem 0.65rem;
+    font-size: 0.73rem;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.customer-pill--neutral {
+    background: #f1f5f9;
+    color: #475569;
+    border-color: #e2e8f0;
+}
+
+.customer-pill--success {
+    background: #ecfdf5;
+    color: #047857;
+    border-color: #a7f3d0;
+}
+
+.customer-pill--warning {
+    background: #fffbeb;
+    color: #b45309;
+    border-color: #fde68a;
+}
+
+.customer-pill--info {
+    background: #eff6ff;
+    color: #1d4ed8;
+    border-color: #bfdbfe;
+}
+
+/* ============================================
+      BUTTONS
+      ============================================ */
+.customer-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    /* Center the text and icons inside the button */
+    gap: 0.5rem;
+    padding: 0.75rem 1.25rem;
+    /* Increased padding for a taller, modern look */
+    font-size: 0.875rem;
+    font-weight: 500;
+    border-radius: 0.75rem;
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+
+    /* Crucial: make buttons fill the width of the container */
+    width: 100%;
+}
+
+/* Dark Button (Submit) */
+.customer-btn--dark {
+    background-color: #0f172a;
+    color: #ffffff;
+    border-color: #0f172a;
+}
+
+.customer-btn--dark:hover {
+    background-color: #1e293b;
+}
+
+/* Outline Buttons (Save Draft / Continue) */
+.customer-btn--outline,
+.customer-btn--ghost {
+    background-color: #e4e4e4;
+    color: #334155;
+    border-color: #e2e8f0;
+    /* Light border seen in the image */
+}
+
+.customer-btn--outline:hover,
+.customer-btn--ghost:hover {
+    background-color: #f8fafc;
+    border-color: #cbd5e1;
+}
+
+/* ============================================
+      CARD (shared panel wrapper)
+      ============================================ */
+.customer-apply-card {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 1rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+    overflow: hidden;
+}
+
+.customer-apply-card__head {
+    background-color: #f8fafc;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 1.25rem 1.5rem;
+}
+
+.customer-apply-card__title {
+    font-size: 1.0625rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+.customer-apply-card__sub {
+    margin-top: 0.3rem;
+    font-size: 0.875rem;
+    color: #64748b;
+    line-height: 1.55;
+}
+
+/* ============================================
+      PAGE LAYOUT
+      ============================================ */
+.customer-apply-page {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    padding: 1.75rem;
+}
+
+.customer-apply-bottom {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+@media (min-width: 1024px) {
+    .customer-apply-bottom {
+        grid-template-columns: 2fr 1fr;
+        align-items: start;
+    }
+}
+
+/* ============================================
+      PRODUCT SELECTOR CARDS
+      ============================================ */
+.customer-apply-products {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+}
+
+@media (min-width: 1024px) {
+    .customer-apply-products {
+        grid-template-columns: repeat(4, 1fr);
+    }
+}
+
+@media (max-width: 540px) {
+    .customer-apply-products {
+        grid-template-columns: 1fr;
+    }
+}
+
+.customer-product-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 0.875rem;
+    padding: 1.25rem;
+    background-color: #ffffff;
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.15s;
+}
+
+.customer-product-card:hover {
+    border-color: #94a3b8;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.07);
+}
+
+.customer-product-card--active {
+    border-color: #0f172a;
+    background-color: #f8fafc;
+}
+
+.customer-product-card__icon {
+    width: 3rem;
+    height: 3rem;
+    display: grid;
+    place-items: center;
+    border-radius: 0.75rem;
+    background-color: #f1f5f9;
+    color: #334155;
+    transition: all 0.15s;
+}
+
+.customer-product-card__icon--active {
+    background-color: #0f172a;
+    color: #ffffff;
+}
+
+.customer-product-card__name {
+    margin-top: 1rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.customer-product-card__desc {
+    margin-top: 0.4rem;
+    font-size: 0.8125rem;
+    color: #64748b;
+    line-height: 1.55;
+}
+
+/* ============================================
+      WIZARD FORM PANEL
+      ============================================ */
+.customer-apply-wizard__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 1.25rem 1.5rem;
+    border-bottom: 1px solid #e2e8f0;
+    flex-wrap: wrap;
+}
+
+.customer-apply-fields {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem;
+}
+
+@media (min-width: 640px) {
+    .customer-apply-fields {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+.customer-apply-field {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+}
+
+.customer-apply-field__label {
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: #334155;
+}
+
+.customer-apply-field__input {
+    height: 2.75rem;
+    width: 100%;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
+    padding: 0 0.875rem;
+    font-size: 0.875rem;
+    color: #0f172a;
+    outline: none;
+}
+
+.customer-apply-calc {
+    margin: 0 1.5rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.875rem;
+    background-color: #f8fafc;
+    padding: 1rem 1.25rem;
+}
+
+.customer-apply-calc__title {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: #0f172a;
+    margin-bottom: 0.75rem;
+}
+
+.customer-apply-calc__grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+}
+
+@media (min-width: 640px) {
+    .customer-apply-calc__grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+.customer-apply-calc__label {
+    font-size: 0.78rem;
+    color: #64748b;
+    margin-bottom: 0.2rem;
+}
+
+.customer-apply-calc__value {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: #0f172a;
+}
+
+.customer-apply-actions {
+    display: flex;
+    /* Change to column to stack buttons vertically */
+    flex-direction: row;
+    gap: 0.75rem;
+    /* Space between the buttons */
+    padding: 1.5rem;
+    border-top: 1px solid #e2e8f0;
+    margin-top: 1.25rem;
+}
+
+/* ============================================
+      GUIDED REQUIREMENTS SIDEBAR
+      ============================================ */
+.customer-apply-steps {
+    padding: 1.25rem 1.5rem;
+}
+
+.customer-apply-steps__list {
+    margin-top: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.customer-apply-step {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 0.75rem;
+    padding: 0.75rem 1rem;
+}
+
+.customer-apply-step__num {
+    width: 1.75rem;
+    height: 1.75rem;
+    border-radius: 9999px;
+    background-color: #f1f5f9;
+    border: 1px solid #e2e8f0;
+    display: grid;
+    place-items: center;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #475569;
+    flex-shrink: 0;
+}
+
+.customer-apply-step__num--done {
+    background-color: #ecfdf5;
+    border-color: #a7f3d0;
+    color: #047857;
+}
+
+.customer-apply-step__info {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+}
+
+.customer-apply-step__label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #1e293b;
+}
+
+/* The specific title style */
+.customer-product-group__title {
+    /* Colors */
+    color: #1e293b;
+    /* Dark navy/slate gray */
+
+    /* Typography */
+    font-size: 1.125rem;
+    /* Approx 18px */
+    font-weight: 700;
+    /* Bold */
+    line-height: 1.5;
+    padding: 10px 30px;
+
+    /* Layout */
+    display: block;
+    width: 100%;
+    text-align: left;
+
+    /* Smoothing for modern browsers */
+    letter-spacing: -0.01em;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Optional: Responsive adjustment for mobile */
+@media (max-width: 640px) {
+    .customer-product-group__title {
+        font-size: 1rem;
+        margin-bottom: 1rem;
+    }
+}
+
+
+
+
+/* Textarea styling */
+.customer-apply-field__textarea {
+    width: 100%;
+    padding: 0.75rem;
+    font-size: 0.875rem;
+    font-family: inherit;
+    color: #334155;
+    background-color: #ffffff;
+    border: 1px solid #94a3b8;
+    /* Slate gray border as seen in image */
+    border-radius: 0.375rem;
+    /* Slight rounding */
+    resize: vertical;
+    /* Allows user to resize height only */
+    min-height: 100px;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+/* Placeholder text color */
+.customer-apply-field__textarea::placeholder {
+    color: #94a3b8;
+    opacity: 1;
+}
+
+/* Focus state */
+.customer-apply-field__textarea:focus {
+    border-color: #0f172a;
+    /* Darker focus border */
+    box-shadow: 0 0 0 2px rgba(15, 23, 42, 0.05);
+    /* Subtle focus ring */
+}
+
+/* Optional: styling for the resize handle in the corner */
+.customer-apply-field__textarea::-webkit-resizer {
+    /* To match the dashed/line look in the image */
+    background-image: linear-gradient(135deg, transparent 50%, #94a3b8 50%);
+    background-size: 10px 10px;
+}
+
+.customer-btn-primary {
+    /* Color Palette from Image */
+    background-color: #2563eb;
+    /* Bright Royal Blue */
+    color: #ffffff;
+    /* Pure White text */
+
+    /* Typography */
+    font-size: 0.875rem;
+    /* 14px approx */
+    font-weight: 600;
+    /* Semibold */
+    letter-spacing: 0.02em;
+
+    /* Sizing & Spacing */
+    padding: 0.5rem 1.25rem;
+    /* Balanced padding */
+    height: 2.5rem;
+    /* Standard button height */
+    min-width: 140px;
+    margin-top: 15px;
+
+    /* Border & Shape */
+    border: none;
+    border-radius: 0.375rem;
+    /* Sharper corners than your other buttons */
+
+    /* Layout */
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+
+    /* Interactions */
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.customer-btn-primary:hover {
+    background-color: #1d4ed8;
+    /* Darker blue on hover */
+}
+
+.customer-btn-primary:active {
+    background-color: #1e40af;
+    /* Even darker blue when clicked */
+    transform: translateY(1px);
+    /* Slight click effect */
+}
+
+.customer-btn-primary:focus {
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.3);
+    /* Blue focus ring */
+}

@@ -1,0 +1,83 @@
+.wf-rail {
+    display: flex;
+    align-items: center;
+    padding: 12px 20px;
+    background: #fff;
+    border: 1px solid var(--bdr);
+    border-radius: 10px;
+    margin-bottom: 16px;
+  }
+  
+  .wf-node {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    flex-shrink: 0; /* prevent shrinking */
+    width: 60px;    /* consistent */
+  }
+  
+  .wf-c {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 2px solid;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+  
+  /* STATUS */
+  .wf-node.done .wf-c {
+    background: var(--green);
+    border-color: var(--green);
+    color: #fff;
+  }
+  
+  .wf-node.current .wf-c {
+    background: var(--blue);
+    border-color: var(--blue);
+    color: #fff;
+  }
+  
+  .wf-node.pending .wf-c {
+    border-color: var(--bdr);
+    color: var(--tm);
+  }
+  
+  /* TEXT */
+  .wf-lbl {
+    font-size: 11px;
+  }
+  
+  .wf-sub {
+    font-size: 10px;
+    opacity: 0.7;
+  }
+  
+  /* LINE */
+  .wf-line {
+    flex: 1;
+    height: 2px;
+    margin: 0 10px;
+    background: var(--bdr);
+  }
+  
+  .wf-line.done {
+    background: var(--green);
+  }
+  
+  .wf-line.current {
+    background: var(--blue);
+  }
+
+  .wf-wrap {
+    display: flex;
+    align-items: center;
+    flex: 1;
+  }
+
+  .wf-wrap:last-child {
+    flex: 0; /* 🔥 THIS FIXES LAST GAP */
+  }

@@ -1,0 +1,707 @@
+/* Document Container */
+.doc-list-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px;
+}
+
+.doc-wrapper {
+  border: 1px solid #f0f0f0;
+  border-radius: 12px;
+  background: white;
+  transition: all 0.2s ease;
+}
+
+.doc-wrapper.is-expanded {
+  border-color: #3b82f6;
+  box-shadow: 0 4px 20px rgba(59, 130, 246, 0.08);
+}
+
+/* Main Row styling */
+.doc-main-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 20px;
+  cursor: pointer;
+}
+
+.category-icon.type-pdf {
+  background: #fff1f2;
+  color: #e11d48;
+}
+
+.category-icon.type-excel {
+  background: #f0fdf4;
+  color: #16a34a;
+}
+
+.category-icon.type-image {
+  background: #f5f3ff;
+  color: #7c3aed;
+}
+
+.category-icon.neutral-doc-icon {
+  background: #f1f5f9;
+  /* Light gray background */
+  color: #475569;
+  /* Dark slate/blackish icon color */
+  border: 1px solid #e2e8f0;
+}
+
+.doc-category-name {
+  display: block;
+  font-weight: 600;
+  color: #1e293b;
+  font-size: 0.95rem;
+}
+
+.doc-version-count {
+  font-size: 0.75rem;
+  color: #94a3b8;
+}
+
+.expand-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  border: 1px solid #e2e8f0;
+  background: white;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #64748b;
+  transition: all 0.2s;
+}
+
+.expand-pill.active {
+  background: #3b82f6;
+  color: white;
+  border-color: #3b82f6;
+}
+
+.expand-pill svg {
+  transition: transform 0.3s;
+}
+
+.expand-pill.active svg {
+  transform: rotate(180deg);
+}
+
+/* Expanded Section */
+.doc-description-box {
+  flex: 1;
+  padding-right: 20px;
+}
+
+.doc-expanded-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding: 16px 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+.doc-description-box {
+  flex: 1;
+  max-width: 70%;
+  padding-right: 24px;
+}
+
+.doc-description-box label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #94a3b8;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+}
+
+.doc-description-box p {
+  font-size: 0.85rem;
+  color: #475569;
+  margin: 0;
+  line-height: 1.5;
+  /* Increased for readability */
+  /* Keep your existing clamp logic */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.btn-upload-new {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #3b82f6;
+  cursor: pointer;
+}
+
+.btn-upload-new:hover {
+  background: #eff6ff;
+  border-color: #3b82f6;
+}
+
+/* Version List Styling */
+.version-row-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #f8fafc;
+}
+
+.v-type-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.v-type-icon.type-pdf {
+  background: #fff1f2;
+  color: #e11d48;
+}
+
+.v-type-icon.type-excel {
+  background: #f0fdf4;
+  color: #16a34a;
+}
+
+.v-type-icon.type-image {
+  background: #f5f3ff;
+  color: #7c3aed;
+}
+
+.v-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.v-filename {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #334155;
+}
+
+/* 
+.v-meta {
+  font-size: 0.75rem;
+  color: #94a3b8;
+} */
+
+.v-btns {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 100%;
+}
+
+.v-action-btn {
+  background: none;
+  border: none;
+  color: #64748b;
+  cursor: pointer;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+
+.v-action-btn:hover {
+  color: #3b82f6;
+}
+
+.v-tag {
+  font-size: 0.65rem;
+  background: #f1f5f9;
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-weight: 700;
+  color: #475569;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  margin-left: 4px;
+}
+
+.v-info-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Add this to TaskDetails.css to handle the collapse logic */
+.versions-collapse-area {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease-out, padding 0.3s ease;
+  padding: 0 20px;
+  /* Inside padding so it doesn't jump */
+}
+
+.version-header-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #94a3b8;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  letter-spacing: 0.05em;
+  display: block;
+}
+
+.doc-wrapper.is-expanded .versions-collapse-area {
+  max-height: 1000px;
+  /* Large enough to fit content */
+  padding-bottom: 20px;
+  border-top: 1px solid #f1f5f9;
+}
+
+.doc-primary-info {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.doc-text-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* new css */
+/* ===== UPDATE SECTION ===== */
+
+.doc-update-section {
+  padding: 16px 0;
+  border-bottom: 1px solid #f1f5f9;
+  margin-bottom: 16px;
+}
+
+.doc-update-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 16px;
+  align-items: flex-end;
+}
+
+/* File Input */
+.file-input-hidden {
+  display: none;
+}
+
+.file-input-wrapper {
+  width: 100%;
+}
+
+.file-input-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 10px 12px;
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #475569;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-sizing: border-box;
+}
+
+.file-input-label:hover {
+  background: #eff6ff;
+  border-color: #3b82f6;
+  color: #3b82f6;
+}
+
+/* Textarea override inside update section */
+.doc-update-grid .doc-description-textarea {
+  width: 100%;
+  min-height: 42px;
+  max-height: 120px;
+  resize: vertical;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 0.9rem;
+  color: #334155;
+  box-sizing: border-box;
+  transition: all 0.2s;
+}
+
+.doc-update-grid .doc-description-textarea:focus {
+  outline: none;
+  border-color: #3b82f6;
+  background: white;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+/* Update Button */
+.doc-update-grid .btn-save-changes {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  background: #3b82f6;
+  color: white;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.doc-update-grid .btn-save-changes:hover:not(:disabled) {
+  background: #2563eb;
+}
+
+.doc-update-grid .btn-save-changes:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Field labels inside update section */
+.doc-update-grid .edit-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.doc-update-grid .edit-field label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.025em;
+}
+
+/* Responsive: stack on small screens */
+@media (max-width: 640px) {
+  .doc-update-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+/* Container styling with a clean bottom border */
+.card-header-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  background-color: #ffffff;
+  border-bottom: 1px solid #f0f0f0;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Aligning icon and title */
+.card-header-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.card-header-title h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #1a1a1a;
+}
+
+.text-primary {
+  color: #4f46e5;
+  /* Indigo tone for a modern look */
+}
+
+/* Base Button Styling */
+/* .btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid transparent;
+} */
+
+/* Primary Button (Upload) */
+.btn-primary {
+  background-color: #4f46e5;
+  color: white;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.btn-primary:hover {
+  background-color: #4338ca;
+  transform: translateY(-1px);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+/* Ghost Button (Cancel) */
+.btn-ghost {
+  background-color: transparent;
+  color: #6b7280;
+  border-color: #e5e7eb;
+}
+
+.btn-ghost:hover {
+  background-color: #f9fafb;
+  color: #111827;
+  border-color: #d1d5db;
+}
+
+/* Optional: Icon animation on hover */
+.btn-primary:hover svg {
+  transform: scale(1.1);
+  transition: transform 0.2s ease;
+}
+
+/* Base style for the badge */
+.category-icon {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  border: 1px solid transparent;
+}
+
+/* --- 1. Identity & Statutory (Yellow) --- */
+.doc-badge-KPC,
+.doc-badge-GNI {
+  background-color: #fef9c3;
+  color: #854d0e;
+  border: 1px solid #fde047;
+}
+
+
+/* --- 2. Financials & Invoices (Blue) --- */
+.doc-badge-BSM,
+.doc-badge-PI {
+  background-color: #eff6ff;
+  color: #1e40af;
+  border: 1px solid #bfdbfe;
+}
+
+
+/* --- 3. Management & Reports (Green) --- */
+.doc-badge-MA {
+  background-color: #f0fdf4;
+  color: #166534;
+  border: 1px solid #bbf7d0;
+}
+
+
+/* --- 4. Corporate & Legal (Purple) --- */
+.doc-badge-COI,
+.doc-badge-CR,
+.doc-badge-CDS {
+  background-color: #f5f3ff;
+  color: #5b21b6;
+  border: 1px solid #ddd6fe;
+}
+
+/* --- 5. Assets (Orange) --- */
+.doc-badge-VLB {
+  background-color: #fff7ed;
+  color: #9a3412;
+  border: 1px solid #ffedd5;
+}
+
+.preview-btn {
+  background: #eef4ff;
+  color: #2563eb;
+  border: 1px solid #dbeafe;
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.preview-btn:hover {
+  background: #dbeafe;
+  color: #1d4ed8;
+  border-color: #bfdbfe;
+}
+
+.preview-btn:active {
+  transform: scale(0.96);
+}
+
+.dispatch-btn {
+  background: #eef6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+}
+
+.dispatch-btn:hover {
+  background: #dbeafe;
+}
+
+.v-filename-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+/* .v-status {
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 12px;
+  background-color: #eef2ff;
+  color: #4f46e5;
+  white-space: nowrap;
+} */
+
+/* Document Status Pill Base */
+.v-status {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 2px 12px;
+  border-radius: 20px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 12px;
+  white-space: nowrap;
+  transition: all 0.2s ease;
+}
+
+/* 1. Status: Under Review (Professional Indigo/Blue) */
+/* Matches the "Under Review" pill in your reference */
+.v-status-under-review,
+.v-status[data-status="Under Review"] {
+  background-color: #fff2d9;
+  /* Very light indigo */
+  color: #ff9900;
+  /* Indigo 600 */
+  border: 1px solid #ffbb00;
+  /* Indigo 200 */
+}
+
+/* 2. Status: Approved (Banking Emerald) */
+/* Matches the "ACTIVE" green vibe in your UI */
+.v-status-approved,
+.v-status[data-status="Approved"] {
+  background-color: #ecfdf5;
+  /* Emerald 50 */
+  color: #059669;
+  /* Emerald 600 */
+  border: 1px solid #a7f3d0;
+  /* Emerald 200 */
+}
+
+/* 3. Status: Rejected / Action Required (Soft Red) */
+.v-status-rejected,
+.v-status[data-status="Rejected"] {
+  background-color: #fff1f2;
+  /* Rose 50 */
+  color: #e11d48;
+  /* Rose 600 */
+  border: 1px solid #fecdd3;
+  /* Rose 200 */
+}
+
+/* 4. Status: Pending / No Status (Neutral Slate) */
+.v-status-none,
+.v-status[data-status="No Status"],
+.v-status[data-status="Pending"] {
+  background-color: #f8fafc;
+  /* Slate 50 */
+  color: #64748b;
+  /* Slate 500 */
+  border: 1px solid #e2e8f0;
+  /* Slate 200 */
+}
+
+/* Metadata Text (UploadedBy Amina Kipchoge) */
+.v-meta {
+  font-size: 0.75rem;
+  color: #94a3b8;
+  /* Muted gray to let the filename pop */
+  margin-top: 2px;
+  display: block;
+}
+
+.v-status-dropdown {
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  border: 1px solid #ddd;
+  cursor: pointer;
+}
+
+/* Status Colors */
+
+.status-approved,
+.status-rejected,
+.status-review,
+.status-pending,
+.signature-pending,
+.signed,
+.status-default {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 8px;
+  border-radius: 9999px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border: 1px solid transparent;
+}
+
+.status-approved   { background-color: #dcfce7; color: #166534; border-color: #16a34a; }
+.status-rejected   { background-color: #fee2e2; color: #991b1b; border-color: #dc2626; }
+.status-review     { background-color: #fef9c3; color: #854d0e; border-color: #ca8a04; }
+.status-pending    { background-color: #e0f2fe; color: #075985; border-color: #0284c7; }
+.signature-pending { background-color: #ede9fe; color: #5b21b6; border-color: #7c3aed; }
+.signed            { background-color: #dbeafe; color: #1e3a8a; border-color: #2563eb; }
+.status-default    { background-color: #f3f4f6; color: #374151; border-color: #6b7280; }

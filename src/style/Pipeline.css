@@ -1,0 +1,263 @@
+.pipeline-view {
+    padding: 16px 20px;
+    background-color: #f8fafc;
+    min-height: 100vh;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    box-sizing: border-box;
+}
+
+/* Header */
+.view-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.view-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #1e293b;
+    margin: 0;
+}
+
+.view-subtitle {
+    color: #94a3b8;
+    font-size: 11px;
+    margin: 2px 0 0 0;
+}
+
+.view-actions {
+    display: flex;
+    gap: 8px; /* Space between Filter and New buttons */
+}
+
+.btn-pri {
+    background: #3b82f6;
+    color: white;
+    border: none;
+    padding: 6px 14px;
+    border-radius: 6px;
+    font-weight: 600;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.btn-pri:hover { background: #2563eb; }
+
+.btn-sec {
+    background: white;
+    border: 1px solid #e2e8f0;
+    padding: 6px 12px;
+    border-radius: 6px;
+    color: #64748b;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+/* Kanban */
+.kanban-container {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.lane-header {
+    padding: 8px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-radius: 4px;
+}
+
+.lane-label {
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.lane-count {
+    font-size: 11px;
+    font-weight: 700;
+    opacity: 0.7;
+}
+
+/* Card Hover Effect - This gives the 3rd pic box look */
+.app-card {
+    background: white;
+    border: 1px solid #eef2f6;
+    border-radius: 8px;
+    padding: 12px;
+    margin-top: 10px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.02);
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.app-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    border-color: #d1d5db;
+}
+
+.card-ref {
+    font-size: 9px;
+    color: #cbd5e1;
+    font-weight: 600;
+    margin-bottom: 4px;
+}
+
+.card-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: #334155;
+    margin-bottom: 10px;
+    line-height: 1.2;
+}
+
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.card-price {
+    font-size: 12px;
+    font-weight: 700;
+    color: #64748b;
+}
+
+/* Tags */
+.prod-tag {
+    font-size: 9px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+}
+
+.tag-islamic { background: #fff4e5; color: #d97706; }
+.tag-conv { background: #e6fcf5; color: #0891b2; }
+
+/* Workload Table */
+.workload-card {
+    background: white;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+}
+
+.workload-card-header {
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.workload-actions {
+    display: flex;
+    gap: 10px; /* Space between Export and Buckets buttons */
+}
+
+.workload-card-header h3 {
+    margin: 0;
+    font-size: 14px;
+    color: #1e293b;
+}
+
+.workload-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.workload-table th {
+    text-align: left;
+    padding: 10px 20px;
+    font-size: 10px;
+    color: #94a3b8;
+    border-bottom: 1px solid #f1f5f9; /* Light border like 2nd pic */
+}
+
+.workload-table td {
+    padding: 10px 20px;
+    border-bottom: 1px solid #f8fafc; /* Very faint line */
+    font-size: 13px;
+}
+
+/* User Info */
+.user-cell {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.user-avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.user-name {
+    font-weight: 600;
+    color: #334155;
+    font-size: 13px;
+}
+
+.user-role {
+    font-size: 10px;
+    color: #94a3b8;
+}
+
+/* Progress Bar */
+.progress-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.progress-label {
+    font-size: 11px;
+    font-weight: 700;
+    min-width: 30px;
+}
+
+.progress-track {
+    flex: 1;
+    height: 4px;
+    background: #f1f5f9;
+    border-radius: 10px;
+    max-width: 100px;
+}
+
+.progress-fill {
+    height: 100%;
+    border-radius: 10px;
+}
+
+/* Helpers */
+.text-danger { color: #ef4444; }
+.font-bold { font-weight: 700; }
+
+.btn-table {
+    background: white;
+    border: 1px solid #e2e8f0;
+    padding: 4px 12px;
+    border-radius: 6px;
+    font-size: 11px;
+    color: #64748b;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.btn-table:hover {
+    background: #f8fafc;
+    border-color: #cbd5e1;
+}

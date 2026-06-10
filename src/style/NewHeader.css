@@ -1,0 +1,279 @@
+/* CONTAINER */
+.header-container {
+  margin-bottom: 12px;
+}
+
+/* BREADCRUMB */
+.bc {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #6b7280;
+  margin-bottom: 10px;
+}
+
+.bc a {
+  cursor: pointer;
+  text-decoration: none;
+  color: #6b7280;
+}
+
+.bc a:hover {
+  color: #111827;
+}
+
+.bc-s {
+  color: #9ca3af;
+}
+
+.bc-c {
+  color: #111827;
+  font-weight: 500;
+}
+
+/* CLAIM BAR */
+.claim-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 12px 16px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+}
+
+/* REF */
+.claim-ref {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: #e0f2fe;
+  color: #0284c7;
+  font-family: monospace;
+}
+
+/* NAME */
+.claim-name {
+  font-size: 16px;
+  font-weight: 700;
+  color: #111827;
+}
+
+/* META */
+.claim-meta {
+  font-size: 12px;
+  color: #6b7280;
+  margin-top: 2px;
+}
+
+/* ACTIONS */
+.claim-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* SLA BADGE */
+.sla-badge {
+  background: #fef3c7;
+  color: #92400e;
+  font-size: 11px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-weight: 600;
+}
+
+/* BUTTONS */
+.btn-primary {
+  background: #2563eb;
+  color: white;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background: #1d4ed8;
+}
+
+.btn-outline {
+  border: 1px solid #d1d5db;
+  background: #0d9488;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.btn-outline:hover {
+  background: #0eafa2;
+}
+
+.btn-success {
+  background: #16a34a;
+  /* green */
+  color: white;
+  border: none;
+  padding: 6px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.btn-success:hover {
+  background: #15803d;
+}
+
+/* download memo css */
+
+.btn-memo {
+  position: relative;
+
+  /* layout */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+
+  /* sizing — tightened */
+  min-height: 36px;
+  padding: 8px 16px;
+  border-radius: 8px;
+
+  /* typography */
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.015em;
+  line-height: 1;
+  white-space: nowrap;
+  color: #ffffff;
+  text-decoration: none;
+
+  /* surface */
+  background-image:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.12), rgba(255, 255, 255, 0) 55%),
+    linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+  background-color: #1e3c72;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+
+  /* depth — softer, less ambient bloom */
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.16) inset,
+    0 -1px 0 rgba(0, 0, 0, 0.18) inset,
+    0 1px 2px rgba(15, 23, 42, 0.12),
+    0 4px 10px rgba(30, 60, 114, 0.18);
+
+  /* interaction */
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 0.15s ease,
+    box-shadow 0.2s ease,
+    filter 0.2s ease;
+}
+
+/* hover — subtle lift, controlled glow */
+.btn-memo:hover:not(:disabled) {
+  transform: translateY(-1px);
+  filter: brightness(1.05);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.18) inset,
+    0 -1px 0 rgba(0, 0, 0, 0.20) inset,
+    0 2px 4px rgba(15, 23, 42, 0.15),
+    0 8px 18px rgba(30, 60, 114, 0.28);
+}
+
+/* keyboard focus — accessible ring */
+.btn-memo:focus-visible {
+  outline: none;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.18) inset,
+    0 -1px 0 rgba(0, 0, 0, 0.20) inset,
+    0 0 0 3px rgba(42, 82, 152, 0.32),
+    0 4px 10px rgba(30, 60, 114, 0.20);
+}
+
+/* active — pressed-in */
+.btn-memo:active:not(:disabled) {
+  transform: translateY(0) scale(0.985);
+  filter: brightness(0.96);
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.10) inset,
+    0 -1px 0 rgba(0, 0, 0, 0.22) inset,
+    0 1px 2px rgba(15, 23, 42, 0.18);
+}
+
+/* disabled — muted */
+.btn-memo:disabled,
+.btn-memo[aria-disabled="true"] {
+  cursor: not-allowed;
+  color: rgba(255, 255, 255, 0.85);
+  background-image: none;
+  background-color: #94a3b8;
+  border-color: rgba(255, 255, 255, 0.10);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.10);
+  transform: none;
+  filter: none;
+}
+
+/* optional small icon (kept compact in case you re-add one) */
+.btn-memo svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+}
+
+.btn-memo:hover:not(:disabled) svg {
+  transform: translateY(-1px);
+}
+
+/* loading state — toggle .is-loading from JS */
+.btn-memo.is-loading {
+  cursor: progress;
+  color: transparent !important;
+  pointer-events: none;
+}
+
+.btn-memo.is-loading::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  margin: -7px 0 0 -7px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
+  animation: btn-legal-spin 0.7s linear infinite;
+}
+
+@keyframes btn-legal-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+
+  .btn-legal,
+  .btn-legal svg {
+    transition: none;
+  }
+
+  .btn-legal:hover:not(:disabled) {
+    transform: none;
+  }
+
+  .btn-legal.is-loading::after {
+    animation: none;
+  }
+}

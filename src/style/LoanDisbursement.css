@@ -1,0 +1,400 @@
+/* ─── SCREEN WRAPPER ──────────────────────────────────── */
+.scr-d {
+    /* display: none; */
+    padding: 0px 0px 0px;
+}
+
+.scr-d.on {
+    display: block;
+}
+
+/* ─── BREADCRUMB ──────────────────────────────────────── */
+.bc {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    color: var(--tm);
+    margin-bottom: 14px;
+}
+
+.bc a {
+    color: var(--tm);
+    text-decoration: none;
+}
+
+.bc a:hover {
+    color: var(--blue);
+}
+
+.bc-s {
+    color: var(--bdm);
+}
+
+.bc-c {
+    color: var(--tp);
+    font-weight: 500;
+}
+
+/* ─── PAGE HEADER ─────────────────────────────────────── */
+.ph {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.ph-t {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--tp);
+    letter-spacing: -0.01em;
+}
+
+.ph-s {
+    font-size: 12px;
+    color: var(--tm);
+    margin-top: 3px;
+}
+
+.ph-a {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+/* ─── TWO-COLUMN GRID ─────────────────────────────────── */
+/* .g2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+} */
+
+/* ─── CARD ────────────────────────────────────────────── */
+/* .card {
+    background: #fff;
+    border-radius: 12px;
+    border: 1px solid var(--bdr);
+    box-shadow: var(--sh);
+} */
+
+.ch {
+    padding: 13px 0px;
+    border-bottom: 1px solid var(--bdr);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.ct {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--tp);
+}
+
+.cb {
+    padding: 16px 18px;
+}
+
+.cb0 {
+    padding: 0;
+}
+
+.cprow:last-child {
+    border-bottom: none;
+}
+
+/* ─── BADGES ──────────────────────────────────────────── */
+.b {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 3px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.b::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: currentColor;
+    flex-shrink: 0;
+    display: block;
+}
+
+/* Green badge */
+.bG {
+    background: var(--greenl);
+    color: #14532D;
+}
+
+/* Amber badge */
+.bA {
+    background: var(--amberl);
+    color: #92400E;
+}
+
+/* No dot */
+.bnd::before {
+    display: none;
+}
+
+/* ─── TAGS ────────────────────────────────────────────── */
+.tag {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+    display: inline-flex;
+    align-items: center;
+}
+
+/* Red tag — Critical */
+.tR {
+    background: var(--redl);
+    color: var(--red);
+}
+
+/* Amber tag — Standard */
+.tA {
+    background: var(--amberl);
+    color: var(--amber);
+}
+
+/* ─── ALERT ───────────────────────────────────────────── */
+.alt {
+    padding: 10px 13px;
+    border-radius: 8px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 12px;
+}
+
+/* Danger / red alert */
+.alt-d {
+    background: var(--redl);
+    border: 1px solid #FCA5A5;
+    color: #991B1B;
+}
+
+/* ─── FORM GRID ───────────────────────────────────────── */
+.fg {
+    display: grid;
+    gap: 13px;
+}
+
+.f2 {
+    grid-template-columns: 1fr 1fr;
+}
+
+.fgrp {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.flbl {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--ts);
+}
+
+/* ─── FORM INPUT ──────────────────────────────────────── */
+.fi {
+    padding: 8px 11px;
+    border: 1.5px solid var(--bdr);
+    border-radius: 7px;
+    font-size: 12px;
+    font-family: "Inter", sans-serif;
+    color: var(--tp);
+    background: #fff;
+    transition: 0.15s;
+    width: 100%;
+}
+
+.fi:focus {
+    outline: none;
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(27, 111, 216, 0.08);
+}
+
+/* Prefilled / read-only input */
+.fpre {
+    background: #F8FAFC;
+    color: var(--ts);
+}
+
+/* Outline button */
+.bo {
+    background: #fff;
+    color: var(--tp);
+    border: 1.5px solid var(--bdm);
+}
+
+.bo:hover:not(:disabled) {
+    background: var(--page);
+}
+
+.bo:disabled {
+    cursor: not-allowed;
+    opacity: 0.4;
+}
+
+.cprow select {
+    font-family: inherit;
+    outline: none;
+    padding: 2px 12px;
+    /* Added horizontal padding for better click area */
+    cursor: pointer;
+    border: 1.5px solid transparent;
+    transition: all 0.1s ease-in-out;
+    text-align: center;
+}
+
+/* Hover effect to show it is interactive */
+.cprow select:hover {
+    filter: brightness(0.95);
+    border-color: rgba(0, 0, 0, 0.05);
+}
+
+/* Focus state for accessibility */
+.cprow select:focus {
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
+}
+
+/* Style for the Type Dropdown (Tags) */
+select.tag {
+    height: 20px;
+    line-height: 1;
+    display: inline-flex;
+    justify-content: center;
+}
+
+/* Style for the Status Dropdown (Badges) */
+select.b {
+    height: 22px;
+    border-radius: 20px;
+    font-weight: 700;
+    text-transform: none;
+}
+
+/* Cleanup for the Chrome/Safari dropdown arrow (if you want it hidden) */
+select::-ms-expand {
+    display: none;
+}
+
+/* ─── CUSTOM DROPDOWN ARROW ───────────────────────────── */
+
+/* Target both Type and Status selects */
+.cprow select {
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+
+    /* Add padding to the right so text doesn't hit the arrow */
+    padding-right: 24px !important;
+    padding-left: 12px !important;
+
+    /* The Arrow Icon (SVG) */
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 8px center;
+    background-size: 10px;
+
+    border: 1px solid transparent;
+    transition: border-color 0.2s;
+}
+
+/* Optional: Slight border on hover to show interactivity */
+.cprow select:hover {
+    border-color: rgba(0, 0, 0, 0.1);
+}
+
+/* Ensure the option text looks standard when the menu is open */
+.cprow select option {
+    background: #ffffff;
+    color: #333333;
+    font-weight: normal;
+}
+
+/* Specific arrow color for Critical/Outstanding (Darker) */
+.tR,
+.bA {
+    stroke: #991B1B;
+    /* Matches red/amber text */
+}
+
+/* Specific arrow color for Satisfied (Green) */
+.bG {
+    stroke: #14532D;
+}
+
+/* HEADER ROW FIX (to match previous UI perfectly) */
+/* .cb0 > div:first-child {
+    display: grid;
+    grid-template-columns: 20px 1fr auto auto;
+    gap: 10px;
+    align-items: center;
+    padding: 8px 16px;
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--tm);
+    text-transform: uppercase;
+    background: #F8FAFC;
+    border-bottom: 1px solid var(--bdr);
+} */
+
+/* Highlight unsatisfied rows (same as previous UI) */
+/* Restore original row background */
+.cprow {
+    background: #FAF7EF;
+}
+.cprow {
+    display: grid;
+    grid-template-columns: 20px 1fr auto auto;
+    gap: 10px;
+    align-items: center;
+    padding: 10px 16px;
+    border-bottom: 1px solid #F1F5F9;
+}
+
+/* Keep header clean */
+.cb0 .cprow:first-child {
+    background: #F1F5F9;
+}
+
+select.tag {
+    min-width: 90px;
+    height: 22px;
+}
+
+select.b {
+    min-width: 110px;
+    height: 22px;
+}
+
+.cprow span {
+    font-size: 12px;
+}
+
+/* TYPE DROPDOWN */
+select.tag {
+    min-width: 90px;
+    height: 22px;
+    font-size: 10px;
+    padding: 2px 18px 2px 8px;
+}
+
+/* STATUS DROPDOWN */
+select.b {
+    min-width: 110px;
+    height: 22px;
+    font-size: 10px;
+    padding: 2px 18px 2px 10px;
+}

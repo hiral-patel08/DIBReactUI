@@ -1,0 +1,157 @@
+:root {
+    --primary: #2563eb;
+    --bg-body: #f8fafc;
+    --text-main: #1e293b;
+    --text-sub: #64748b;
+    --success: #10b981;
+    --warning: #f59e0b;
+}
+
+.container {
+    padding: 2rem;
+    background-color: var(--bg-body);
+    min-height: 100vh;
+    font-family: 'Inter', system-ui, sans-serif;
+}
+
+/* Header Styles */
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.header-left h1 {
+    font-size: 1.5rem;
+    color: var(--text-main);
+    margin: 0;
+}
+
+.subtitle {
+    color: var(--text-sub);
+    margin-top: 4px;
+}
+
+/* Actions & Inputs */
+.header-actions {
+    display: flex;
+    gap: 1.5rem;
+    align-items: center;
+}
+
+.styled-select {
+    padding: 0.6rem 1rem;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    background: white;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: opacity 0.2s;
+}
+
+/* Table Design */
+.table-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+}
+
+.modern-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.modern-table th {
+    background: #f1f5f9;
+    padding: 1rem;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    color: var(--text-sub);
+}
+
+.modern-table td {
+    padding: 1.2rem 1rem;
+    border-bottom: 1px solid #f1f5f9;
+    color: var(--text-main);
+}
+
+.table-row:hover {
+    background-color: #f8fafc;
+}
+
+/* Badges & Tags */
+.status-pill {
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.status-pill.active {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.status-pill.completed {
+    background: #f1f5f9;
+    color: #475569;
+}
+
+.product-tag {
+    background: #eff6ff;
+    color: #1e40af;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+}
+
+/* Empty States */
+.empty-state {
+    padding: 4rem;
+    text-align: center;
+    color: var(--text-sub);
+}
+
+/* Base Risk Badge */
+.risk-value {
+    padding: 3px 10px;
+    border-radius: 16px;
+    font-size: 12px;
+    font-weight: 500;
+    display: inline-block;
+    border: 1px solid transparent;
+    text-align: center;
+  }
+  
+  /* High Risk (Red - subtle) */
+  .risk-high {
+    background-color: #fff5f5;
+    color: #d32f2f;
+    border-color: #f1b0b7;
+  }
+  
+  /* Medium Risk (Amber - subtle) */
+  .risk-medium {
+    background-color: #fffaf0;
+    color: #b26a00;
+    border-color: #f5d7a1;
+  }
+  
+  /* Low Risk (Green - subtle) */
+  .risk-low {
+    background-color: #f6fff7;
+    color: #2e7d32;
+    border-color: #b7e1c1;
+  }
